@@ -1,0 +1,16 @@
+{
+  "name": "DockTallyr",
+  "short_name": "DockTallyr",
+  "description": "AI receiving-check software that compares supplier packing slips, purchase orders and warehouse receiving counts, so warehouse teams can spot shortages, substitutions and unit discrepancies before stock records change.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121315",
+  "theme_color": "#121315",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
