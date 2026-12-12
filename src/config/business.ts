@@ -4,7 +4,7 @@ export const business: Business = {
   slug: 'docktallyr',
   name: 'DockTallyr',
   domain: 'docktallyr.space',
-  email: 'kunle@docktallyr.space',
+  email: 'bashir@docktallyr.space',
   tagline: 'Catch receiving discrepancies before inventory updates.',
   industries: ['AI', 'Logistics & Warehousing', 'Supply Chain Software'],
   description:
@@ -45,10 +45,10 @@ export const business: Business = {
   },
   founders: [
     {
-      name: 'Kunle Adebisi',
+      name: 'Bashir Danjuma',
       role: 'Founder & CEO',
       location: 'Lagos',
-      bio: 'Kunle ran inbound operations at a regional distribution centre, where every shift ended with a stack of packing slips that never quite agreed with the purchase order or the pallet count. Kunle founded DockTallyr so receiving teams can see the variance at the dock door, not three weeks later in a stock adjustment.',
+      bio: 'Bashir ran inbound operations at a regional distribution centre, where every shift ended with a stack of packing slips that never quite agreed with the purchase order or the pallet count. Bashir founded DockTallyr so receiving teams can see the variance at the dock door, not three weeks later in a stock adjustment.',
       focus: ['Warehouse operations', 'Customer pilots', 'Product direction'],
       quote: 'A short-shipped case is cheap to dispute on the day it arrives and expensive to find at cycle count.',
     },
@@ -167,7 +167,7 @@ export const business: Business = {
     heading: 'Built by people who have stood at the dock door with a clipboard.',
     paragraphs: [
       'DockTallyr helps receiving teams compare what was ordered, what the supplier says was shipped and what actually arrived — and resolve the differences before stock records change.',
-      'Kunle Adebisi spent years running inbound operations and watching small receiving errors become large stock variances. Zainab Lawan builds the extraction, matching and variance pipeline on AWS, so the AI does the reading and the receiver keeps the final say.',
+      'Bashir Danjuma spent years running inbound operations and watching small receiving errors become large stock variances. Zainab Lawan builds the extraction, matching and variance pipeline on AWS, so the AI does the reading and the receiver keeps the final say.',
     ],
     principles: [
       { title: 'Catch it on the day', body: 'Variances are easiest to resolve when the truck is still at the door.' },

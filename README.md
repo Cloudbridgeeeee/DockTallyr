@@ -7,10 +7,10 @@ AI receiving-check software that compares supplier packing slips, purchase order
 Marketing website and interactive product demonstration for DockTallyr.
 
 - Industry: AI, Logistics & Warehousing, Supply Chain Software
-- Founder: Kunle Adebisi (Founder & CEO)
+- Founder: Bashir Danjuma (Founder & CEO)
 - Co-founder: Zainab Lawan (Co-founder & CTO)
 
-- Contact: kunle@docktallyr.space
+- Contact: bashir@docktallyr.space
 - Business model: Per-site licences by delivery volume
 
 ## Stack
