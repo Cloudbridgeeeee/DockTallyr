@@ -4,10 +4,10 @@ import { prefersReducedMotion } from './motion'
 /**
  * Page-wide pointer and scroll effects, driven by class names so any component can opt in:
  *
- * - `.magnetic`  — pulled toward the pointer while hovered, springs back on leave
- * - `.tilt`      — 3D tilt toward the pointer (sets --rx / --ry, plus --mx / --my for glare)
- * - `[data-speed]` — scroll parallax; positive values drift up, negative drift down
- * - `--px / --py` on <html> — normalised pointer position (-1…1) for ambient layers
+ * - `.magnetic`  - pulled toward the pointer while hovered, springs back on leave
+ * - `.tilt`      - 3D tilt toward the pointer (sets --rx / --ry, plus --mx / --my for glare)
+ * - `[data-speed]` - scroll parallax; positive values drift up, negative drift down
+ * - `--px / --py` on <html> - normalised pointer position (-1…1) for ambient layers
  */
 export function useFx() {
   useEffect(() => {

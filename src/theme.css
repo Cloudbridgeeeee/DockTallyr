@@ -1,31 +1,34 @@
-/* Generated from src/config/business.ts — edit the theme there. */
+/* Brand tokens for DockTallyr. Charcoal and safety orange: the colours of the loading dock.
+   Generated from the theme in src/config/business.ts. */
 @theme {
-  --font-display: "Chakra Petch", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "Rubik", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-canvas: #121315;
-  --color-surface: #191b1e;
-  --color-raised: #22252a;
-  --color-ink: #f1f2f0;
-  --color-soft: #adb2b8;
-  --color-faint: #757b83;
-  --color-line: #d8dde3;
-  --color-accent: #ffb020;
-  --color-accent2: #5b8db8;
-  --color-accent3: #e8e4d8;
-  --color-on-accent: #1c1302;
-  --color-good: #4fcf8a;
-  --color-warn: #ffc547;
-  --color-bad: #ff6150;
+  --color-canvas: #f3f2ef;
+  --color-surface: #fafaf9;
+  --color-raised: #e3e2e0;
+  --color-ink: #0f1014;
+  --color-soft: #4f4f51;
+  --color-faint: #8c8c8c;
+  --color-line: #0f1014;
+  --color-accent: #22262d;
+  --color-accent2: #f2902f;
+  --color-accent3: #f3d1ae;
+  --color-mint: #d8d7d6;
+  --color-deep: #181b20;
+  --color-on-accent: #f3f2ef;
+  --color-good: #2f7d5b;
+  --color-warn: #c98a1e;
+  --color-bad: #c2412d;
 
-  --radius-card: 8px;
-  --radius-ctl: 6px;
-  --radius-btn: 6px;
+  --radius-card: 22px;
+  --radius-ctl: 12px;
+  --radius-btn: 999px;
 }
 
 :root {
-  color-scheme: dark;
-  --display-weight: 700;
-  --display-tracking: -0.015em;
+  color-scheme: light;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
 }

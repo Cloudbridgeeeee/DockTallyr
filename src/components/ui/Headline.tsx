@@ -1,40 +1,40 @@
 /**
- * Renders text where *words in asterisks* get the accent gradient. With `split`, every word is
- * masked and rises into place in sequence — on mount inside `.split-now`, or when an
- * enclosing `.reveal` scrolls into view.
+ * Renders a headline where *words in asterisks* get a hand-drawn apricot underline.
+ * With `split`, every word rises out of a mask in sequence (used for page titles).
  */
 export function Headline({ text, split }: { text: string; split?: boolean }) {
-  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean)
-  if (!split) {
-    return (
-      <>
-        {parts.map((p, i) =>
-          p.startsWith('*') && p.endsWith('*') ? (
-            <span key={i} className="text-gradient">{p.slice(1, -1)}</span>
+  // Keep punctuation that follows a marked phrase with it, so a lone full stop never wraps onto its own line.
+  const parts = text
+    .replace(/\*([^*]+)\*([.,!?;:]+)/g, '*$1$2*')
+    .split(/(\*[^*]+\*)/g)
+    .filter(Boolean)
+  let i = 0
+  const words = (s: string) =>
+    split
+      ? s.split(/(\s+)/).map((w, k) =>
+          /^\s+$/.test(w) || !w ? (
+            <span key={k}>{w}</span>
           ) : (
-            <span key={i}>{p}</span>
+            <span key={k} className="split-word">
+              <span style={{ ['--i' as string]: i++ }}>{w}</span>
+            </span>
           ),
-        )}
-      </>
-    )
-  }
-  let w = 0
-  const out: React.ReactNode[] = []
-  parts.forEach((p, i) => {
-    const em = p.startsWith('*') && p.endsWith('*')
-    const words = (em ? p.slice(1, -1) : p).split(/(\s+)/)
-    words.forEach((word, j) => {
-      if (!word) return
-      if (/^\s+$/.test(word)) {
-        out.push(' ')
-        return
-      }
-      out.push(
-        <span key={`${i}-${j}`} className="sw">
-          <span className={em ? 'sw-i text-gradient' : 'sw-i'} style={{ ['--i' as string]: w++ }}>{word}</span>
-        </span>,
-      )
-    })
-  })
-  return <span aria-label={text.replace(/\*/g, '')}><span aria-hidden>{out}</span></span>
+        )
+      : s
+  return (
+    <>
+      {parts.map((p, k) =>
+        p.startsWith('*') && p.endsWith('*') ? (
+          <span key={k} className="mark">
+            {words(p.slice(1, -1))}
+            <svg className="mark-line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden>
+              <path d="M3 9.5C46 4 98 3.2 197 7.5" />
+            </svg>
+          </span>
+        ) : (
+          <span key={k}>{words(p)}</span>
+        ),
+      )}
+    </>
+  )
 }

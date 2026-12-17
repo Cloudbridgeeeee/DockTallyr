@@ -64,7 +64,7 @@ export function RecordDrawer({ record, onClose }: { record: WorkRecord | null; o
             <div className="mt-2"><Confidence value={r.finding.confidence} /></div>
             <p className="mt-4 text-sm leading-relaxed text-soft">{r.finding.evidence}</p>
             {r.finding.reviewer && (
-              <p className="mt-4 text-xs text-faint">Reviewed by {r.finding.reviewer}{r.finding.reviewedAt ? ` · ${fmtDateTime(r.finding.reviewedAt)}` : ''}{r.finding.note ? ` — “${r.finding.note}”` : ''}</p>
+              <p className="mt-4 text-xs text-faint">Reviewed by {r.finding.reviewer}{r.finding.reviewedAt ? ` · ${fmtDateTime(r.finding.reviewedAt)}` : ''}{r.finding.note ? `: “${r.finding.note}”` : ''}</p>
             )}
           </div>
 

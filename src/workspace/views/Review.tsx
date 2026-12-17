@@ -43,7 +43,7 @@ export default function Review() {
           ))}
         </div>
       } />
-      {!allowed('review') && <p className="mb-4 rounded-ctl bg-warn/10 px-4 py-3 text-sm text-warn">Your role can view the queue but not review. Switch to a reviewing role in the sidebar to try it — blocked attempts are recorded in the audit log.</p>}
+      {!allowed('review') && <p className="mb-4 rounded-ctl bg-warn/10 px-4 py-3 text-sm text-warn">Your role can view the queue but not review. Switch to a reviewing role in the sidebar to try it. Blocked attempts are recorded in the audit log.</p>}
       {!cur ? (
         <Empty>The queue is empty. Import new data from the Import page to see the pipeline in action.</Empty>
       ) : (

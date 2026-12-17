@@ -16,7 +16,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ')
  */
 export function answer(question: string, records: WorkRecord[], cfg: WorkspaceConfig): Answer {
   const q = norm(question)
-  if (q.trim().length < 3) return { text: 'Ask me about the records in this workspace — for example, what needs review this week.', cites: [] }
+  if (q.trim().length < 3) return { text: 'Ask me about the records in this workspace, for example, what needs review this week.', cites: [] }
 
   for (const rule of cfg.assistant.refuse) {
     if (rule.match.some((m) => q.includes(m.toLowerCase()))) {
@@ -61,7 +61,7 @@ export function answer(question: string, records: WorkRecord[], cfg: WorkspaceCo
     const f = pool.filter((r) => cfg.metrics.some((m) => isFlagged(m, r.metrics[m.key]!)))
     const top = [...f].sort((a, b) => b.finding.confidence - a.finding.confidence).slice(0, 4)
     return {
-      text: `${f.length} of ${pool.length} ${e.plural.toLowerCase()}${where} have at least one measure past its threshold. The most common suggestion among them is "${mode(f.map((r) => r.finding.type)) ?? '—'}". Start with ${top.map((r) => r.id).join(', ') || 'none'}.`,
+      text: `${f.length} of ${pool.length} ${e.plural.toLowerCase()}${where} have at least one measure past its threshold. The most common suggestion among them is "${mode(f.map((r) => r.finding.type)) ?? 'none'}". Start with ${top.map((r) => r.id).join(', ') || 'none'}.`,
       cites: top.map((r) => r.id),
     }
   }

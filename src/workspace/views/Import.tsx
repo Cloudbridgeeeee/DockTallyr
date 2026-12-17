@@ -52,7 +52,7 @@ export default function Import() {
           >
             <UploadCloud className={cn('h-12 w-12 transition', drag ? 'scale-110 text-accent' : 'text-faint')} />
             <p className="mt-4 font-medium text-ink">Drop {S.sourceLabel.toLowerCase()} here</p>
-            <p className="mt-1 text-sm text-soft">In the demo, any drop — or the button below — imports a sample file.</p>
+            <p className="mt-1 text-sm text-soft">In the demo, any drop (or the button below) imports a sample file.</p>
             <Button className="mt-6" onClick={run} disabled={busy}>
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />} Import sample: {S.fileName}
             </Button>
@@ -81,7 +81,7 @@ export default function Import() {
         </Card>
       </div>
       {result && (
-        <Card title={`${result.length} new ${W.entity.plural.toLowerCase()} added — all waiting for review`} className="mt-4" action={<Link to="/workspace/review" className="link text-sm">Go to the review queue →</Link>}>
+        <Card title={`${result.length} new ${W.entity.plural.toLowerCase()} added, all waiting for review`} className="mt-4" action={<Link to="/workspace/review" className="link text-sm">Go to the review queue →</Link>}>
           <ul className="divide-y divide-hairline">
             {result.map((r, i) => (
               <li key={r.id} className="flex animate-fade-up items-center justify-between gap-4 py-3 text-sm" style={{ animationDelay: `${i * 80}ms` }}>

@@ -27,7 +27,7 @@ export function validateLead(lead: Lead): string | null {
 }
 
 export function mailtoFor(lead: Lead) {
-  const subject = `${business.name} ${lead.kind === 'demo' ? 'demo request' : lead.kind === 'pilot' ? 'pilot enquiry' : 'enquiry'} — ${lead.company}`
+  const subject = `${business.name} ${lead.kind === 'demo' ? 'demo request' : lead.kind === 'pilot' ? 'pilot enquiry' : 'enquiry'}: ${lead.company}`
   const body = [
     `Name: ${lead.name}`,
     `Email: ${lead.email}`,
@@ -56,7 +56,7 @@ export function submitLead(lead: Lead, storage: Pick<Storage, 'getItem' | 'setIt
     list.push({ ...lead, at: new Date().toISOString() })
     storage?.setItem(key, JSON.stringify(list.slice(-50)))
   } catch {
-    /* storage unavailable — the mailto link still works */
+    /* storage unavailable; the mailto link still works */
   }
   return { ok: true, mailto }
 }

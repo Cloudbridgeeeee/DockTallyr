@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { business } from '../../config/business'
 import { prefersReducedMotion } from '../../lib/motion'
 
 const INTERACTIVE = 'a, button, [role="button"], summary, label, select, [data-cursor]'
@@ -7,7 +6,7 @@ const TEXT = 'input, textarea, [contenteditable="true"]'
 
 /**
  * A two-part cursor: a precise dot that tracks the pointer exactly and a ring that follows
- * with easing. The ring grows over links and buttons, shows a label for `data-cursor="…"`
+ * with easing. The ring grows over links and buttons, shows a label for `data-cursor`
  * elements, squeezes on press and hides over text fields. Disabled on touch devices and for
  * reduced motion, where the native cursor is kept.
  */
@@ -16,7 +15,6 @@ export function Cursor() {
   const ring = useRef<HTMLDivElement>(null)
   const [enabled, setEnabled] = useState(false)
   const [label, setLabel] = useState('')
-  const style = business.theme.cursor
 
   useEffect(() => {
     const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches
@@ -88,10 +86,10 @@ export function Cursor() {
   if (!enabled) return null
   return (
     <>
-      <div ref={ring} className={`cursor-ring cursor-${style}`} aria-hidden>
+      <div ref={ring} className="cursor-ring" aria-hidden>
         <span className="cursor-label">{label}</span>
       </div>
-      <div ref={dot} className={`cursor-dot cursor-${style}`} aria-hidden />
+      <div ref={dot} className="cursor-dot" aria-hidden />
     </>
   )
 }

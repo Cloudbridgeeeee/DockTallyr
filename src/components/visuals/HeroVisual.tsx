@@ -94,7 +94,7 @@ function DocumentV() {
             return (
               <div key={l} className={cn('rounded-ctl border px-2.5 py-1.5 transition-all duration-500 hairline', shown ? 'translate-x-0 bg-surface opacity-100' : 'translate-x-3 opacity-0')}>
                 <p className="font-mono text-[0.58rem] uppercase tracking-wider text-faint">{k}</p>
-                <p className="truncate text-xs text-ink">{v?.trim() ?? '—'}</p>
+                <p className="truncate text-xs text-ink">{v?.trim() ?? '·'}</p>
               </div>
             )
           })}
@@ -175,7 +175,7 @@ function Sensor() {
       </div>
       <div className={cn('mt-3 flex items-center gap-2 rounded-ctl px-3 py-2 text-xs transition-all duration-500', n % 10 > 5 ? 'bg-bad/10 text-bad' : 'bg-good/10 text-good')}>
         <span className="h-1.5 w-1.5 rounded-full bg-current" />
-        {n % 10 > 5 ? `Unusual reading on ${rows[1]} — sent to an operator for review` : 'All readings within expected range'}
+        {n % 10 > 5 ? `Unusual reading on ${rows[1]}, sent to an operator for review` : 'All readings within expected range'}
       </div>
     </Frame>
   )
@@ -221,7 +221,7 @@ function Network() {
             <div key={k} className="rounded-ctl bg-raised/70 px-2.5 py-2">
               <p className="truncate text-[0.62rem] text-faint">{label(busy + k)}</p>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10">
-                <div className="h-full rounded-full bg-gradient-to-r from-accent2 to-accent transition-all duration-1000" style={{ width: `${v}%` }} />
+                <div className="h-full rounded-full bg-accent transition-all duration-1000" style={{ width: `${v}%` }} />
               </div>
               <p className="mt-1 font-mono text-[0.62rem] text-soft">{v}% forecast load</p>
             </div>
@@ -302,7 +302,7 @@ function Redaction() {
   const n = useClock(900)
   const tokens = [
     { t: 'Customer ' }, { t: L[0]!, k: 'NAME' }, { t: ' asked to change the delivery to ' }, { t: L[1]!, k: 'ADDRESS' },
-    { t: '. Call back on ' }, { t: L[2]!, k: 'PHONE' }, { t: ' or email ' }, { t: L[3]!, k: 'EMAIL' }, { t: '. Order ' }, { t: L[4] ?? '#48213', k: 'ORDER' }, { t: ' — discreet packaging requested.' },
+    { t: '. Call back on ' }, { t: L[2]!, k: 'PHONE' }, { t: ' or email ' }, { t: L[3]!, k: 'EMAIL' }, { t: '. Order ' }, { t: L[4] ?? '#48213', k: 'ORDER' }, { t: '. Discreet packaging requested.' },
   ]
   const sensitive = tokens.filter((x) => x.k)
   const done = n % (sensitive.length + 3)
@@ -399,8 +399,8 @@ function Compare() {
   return (
     <Frame title="versions/compare">
       <div className="mb-3 flex items-center justify-between text-[0.68rem] font-mono text-faint">
-        <span className="rounded bg-raised px-2 py-0.5">v{3 + (n % 2)}.0 — previous</span>
-        <span className="rounded bg-accent/15 px-2 py-0.5 text-accent">v{4 + (n % 2)}.0 — current</span>
+        <span className="rounded bg-raised px-2 py-0.5">v{3 + (n % 2)}.0 · previous</span>
+        <span className="rounded bg-accent/15 px-2 py-0.5 text-accent">v{4 + (n % 2)}.0 · current</span>
       </div>
       <div className="space-y-1.5">
         {rows.map((r) => {
@@ -584,8 +584,8 @@ function Learning() {
             const pct = built ? 35 + (((n + i) * 17) % 60) : 0
             return (
               <div key={l} className={cn('rounded-ctl border px-2.5 py-1.5 transition-all duration-500 hairline', built ? 'translate-x-0 bg-surface opacity-100' : 'translate-x-3 opacity-30')}>
-                <div className="flex items-center justify-between text-[0.68rem]"><span className="truncate text-ink">{l}</span><span className="font-mono text-faint">{built ? `${pct}%` : '—'}</span></div>
-                <div className="mt-1 h-1 overflow-hidden rounded-full bg-ink/10"><div className="h-full rounded-full bg-gradient-to-r from-accent2 to-accent transition-all duration-1000" style={{ width: `${pct}%` }} /></div>
+                <div className="flex items-center justify-between text-[0.68rem]"><span className="truncate text-ink">{l}</span><span className="font-mono text-faint">{built ? `${pct}%` : '·'}</span></div>
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-ink/10"><div className="h-full rounded-full bg-accent transition-all duration-1000" style={{ width: `${pct}%` }} /></div>
               </div>
             )
           })}
@@ -725,8 +725,7 @@ export function HeroVisual({ className }: { className?: string }) {
   const C = MAP[business.hero.visual]
   return (
     <div className={cn('relative', className)}>
-      <div className="absolute -inset-8 -z-10 rounded-[40px] bg-gradient-to-br from-accent/20 via-accent2/10 to-transparent blur-3xl" />
-      <C />
+            <C />
     </div>
   )
 }

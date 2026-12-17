@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useFx } from '../../lib/fx'
 import { useReveal } from '../../lib/motion'
 import { Cursor } from '../fx/Cursor'
-import { Preloader, RouteCurtain } from '../fx/Transitions'
+import { RouteCurtain } from '../fx/RouteCurtain'
 import { PageLoader } from '../ui/States'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
@@ -13,15 +13,14 @@ function ScrollManager() {
   const first = useRef(true)
   useEffect(() => {
     if (!hash) {
-      // Wait for the route curtain to cover the page before jumping to the top.
-      if (first.current) window.scrollTo(0, 0)
-      else {
-        const t = window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }), 380)
+      if (first.current) {
         first.current = false
-        return () => window.clearTimeout(t)
+        window.scrollTo(0, 0)
+        return
       }
-      first.current = false
-      return
+      // Jump to the top while the curtain covers the page.
+      const t = window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }), 400)
+      return () => window.clearTimeout(t)
     }
     first.current = false
     let tries = 0
@@ -39,9 +38,8 @@ function ScrollManager() {
 
 export function SiteLayout() {
   const { pathname } = useLocation()
-  const navigated = useRef(false)
   const firstPath = useRef(pathname)
-  if (pathname !== firstPath.current) navigated.current = true
+  const navigated = pathname !== firstPath.current
   useReveal(pathname)
   useFx()
   return (
@@ -49,15 +47,13 @@ export function SiteLayout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-ctl focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">
         Skip to content
       </a>
-      <Preloader />
       <RouteCurtain />
       <Cursor />
-      <div className="grain" aria-hidden />
       <ScrollManager />
       <Navbar />
       <main id="main" className="flex-1">
         <Suspense fallback={<PageLoader />}>
-          <div key={pathname} className={navigated.current ? 'page-enter after-curtain' : 'page-enter'}>
+          <div key={pathname} className={navigated ? 'page-enter after-curtain' : 'page-enter'}>
             <Outlet />
           </div>
         </Suspense>

@@ -24,7 +24,7 @@ export default function Audit() {
                   <td className="px-3 text-ink">{a.actor}</td>
                   <td className="px-3 text-soft">{a.role}</td>
                   <td className="px-3 text-ink">{a.action}</td>
-                  <td className="px-3 font-mono text-xs text-faint">{a.target ?? '—'}</td>
+                  <td className="px-3 font-mono text-xs text-faint">{a.target ?? '·'}</td>
                   <td className="px-3">{a.allowed ? <Badge tone="good">Allowed</Badge> : <Badge tone="bad">Blocked</Badge>}</td>
                 </tr>
               ))}

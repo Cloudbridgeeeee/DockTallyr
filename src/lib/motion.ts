@@ -11,7 +11,7 @@ export function useReveal(key: string) {
   useEffect(() => {
     const show = (el: Element) => el.setAttribute('data-in', '')
     if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal, .draw').forEach(show)
+      document.querySelectorAll('.reveal, .draw, .stagger').forEach(show)
       return
     }
     const io = new IntersectionObserver(
@@ -25,7 +25,7 @@ export function useReveal(key: string) {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     )
-    const scan = () => document.querySelectorAll('.reveal:not([data-in]), .draw:not([data-in])').forEach((el) => io.observe(el))
+    const scan = () => document.querySelectorAll('.reveal:not([data-in]), .draw:not([data-in]), .stagger:not([data-in])').forEach((el) => io.observe(el))
     scan()
     const mo = new MutationObserver(scan)
     mo.observe(document.body, { childList: true, subtree: true })
@@ -34,7 +34,7 @@ export function useReveal(key: string) {
     const sweep = () => {
       raf = 0
       const limit = window.innerHeight
-      document.querySelectorAll('.reveal:not([data-in]), .draw:not([data-in])').forEach((el) => {
+      document.querySelectorAll('.reveal:not([data-in]), .draw:not([data-in]), .stagger:not([data-in])').forEach((el) => {
         if (el.getBoundingClientRect().top < limit) {
           show(el)
           io.unobserve(el)

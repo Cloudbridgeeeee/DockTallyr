@@ -3,14 +3,16 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'light'
 
-const base = 'btn magnetic group relative isolate inline-flex overflow-hidden items-center justify-center gap-2 rounded-btn text-sm font-medium transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50'
-const sizes = { md: 'px-5 py-2.5', lg: 'px-6 py-3.5 text-[0.95rem]', sm: 'px-3 py-1.5 text-xs' }
+const base =
+  'btn group inline-flex items-center justify-center gap-2 rounded-btn text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50'
+const sizes = { md: 'h-11 px-5', lg: 'h-[3.25rem] pl-6 pr-2 text-[0.95rem]', sm: 'h-9 px-4 text-[0.82rem]' }
 const variants: Record<Variant, string> = {
-  primary: 'btn-primary bg-accent text-on-accent shadow-[0_10px_30px_-12px_var(--color-accent)] hover:shadow-[0_16px_40px_-14px_var(--color-accent)]',
-  secondary: 'btn-secondary border border-ink/15 bg-surface/70 text-ink backdrop-blur hover:border-accent/60',
+  primary: 'btn-fill bg-accent text-on-accent hover:text-ink',
+  secondary: 'border border-ink/15 bg-transparent text-ink hover:border-ink/40 hover:bg-surface',
   ghost: 'text-soft hover:text-ink',
+  light: 'btn-fill bg-canvas text-ink',
 }
 
 interface Props {
@@ -19,27 +21,46 @@ interface Props {
   size?: keyof typeof sizes
   className?: string
   arrow?: boolean
+  /** Pull the button toward the pointer. On by default for primary buttons. */
+  magnetic?: boolean
 }
 
-export function ButtonLink({ to, children, variant = 'primary', size = 'md', className, arrow }: Props & { to: string }) {
+function Arrow({ size, variant }: { size: keyof typeof sizes; variant: Variant }) {
+  if (size === 'lg')
+    return (
+      <span className={cn('ml-2 grid h-9 w-9 place-items-center rounded-full', variant === 'primary' ? 'bg-on-accent/12' : 'bg-ink/8')}>
+        <ArrowRight className="btn-arrow h-4 w-4" />
+      </span>
+    )
+  return <ArrowRight className="btn-arrow h-4 w-4" />
+}
+
+export function ButtonLink({ to, children, variant = 'primary', size = 'md', className, arrow, magnetic }: Props & { to: string }) {
   const ext = to.startsWith('mailto:') || to.startsWith('http')
-  const cls = cn(base, sizes[size], variants[variant], className)
+  const mag = magnetic ?? (variant === 'primary' || variant === 'light')
+  const cls = cn(base, sizes[size], variants[variant], !arrow && size === 'lg' && 'pr-6', mag && 'magnetic', className)
   const inner = (
     <>
-      <span className="btn-fill" aria-hidden />
       {children}
-      {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />}
+      {arrow && <Arrow size={size} variant={variant} />}
     </>
   )
-  return ext ? <a href={to} className={cls}>{inner}</a> : <Link to={to} className={cls}>{inner}</Link>
+  return ext ? (
+    <a href={to} className={cls}>
+      {inner}
+    </a>
+  ) : (
+    <Link to={to} className={cls}>
+      {inner}
+    </Link>
+  )
 }
 
-export function Button({ children, variant = 'primary', size = 'md', className, arrow, ...rest }: Props & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function Button({ children, variant = 'primary', size = 'md', className, arrow, magnetic, ...rest }: Props & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button className={cn(base, sizes[size], variants[variant], className)} {...rest}>
-      <span className="btn-fill" aria-hidden />
+    <button className={cn(base, sizes[size], variants[variant], !arrow && size === 'lg' && 'pr-6', magnetic && 'magnetic', className)} {...rest}>
       {children}
-      {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />}
+      {arrow && <Arrow size={size} variant={variant} />}
     </button>
   )
 }

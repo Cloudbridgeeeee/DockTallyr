@@ -77,7 +77,7 @@ export default function Overview() {
                   </button>
                 </li>
               ))}
-              {pending.length === 0 && <li className="py-4 text-sm text-soft">Nothing waiting — every suggestion has been reviewed.</li>}
+              {pending.length === 0 && <li className="py-4 text-sm text-soft">Nothing waiting. Every suggestion has been reviewed.</li>}
             </ul>
           </Card>
           <Card title="Review progress">

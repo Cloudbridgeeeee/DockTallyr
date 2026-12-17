@@ -218,6 +218,24 @@ export interface WorkspaceConfig {
   report: { title: string; sections: string[] }
 }
 
+/** Site-specific headings and small illustrations used by the marketing sections. */
+export interface SiteCopy {
+  /** Messy file names shown in the problem illustration (about six) */
+  files: string[]
+  /** Folder path printed above the messy files */
+  filesPath: string
+  featuresTitle: string
+  workflowTitle: string
+  customersTitle: string
+  pricingTitle: string
+  ctaTitle: string
+  ctaBody: string
+  footerTitle: string
+  footerBody: string
+  productTitle: string
+  productIntro: string
+}
+
 export interface Business {
   slug: string
   name: string
@@ -228,6 +246,7 @@ export interface Business {
   description: string
   /** Optional sector note shown on the home page and in the footer */
   sectorNote?: string
+  copy: SiteCopy
   theme: Theme
   founders: Person[]
   hero: {

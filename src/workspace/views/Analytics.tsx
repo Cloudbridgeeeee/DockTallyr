@@ -106,7 +106,7 @@ export default function Analytics() {
         </Card>
         <Card title="How suggestions hold up under review">
           <p className="display text-5xl text-ink">{fmtNumber(accuracy, 0)}<span className="text-2xl text-soft">%</span></p>
-          <p className="mt-1 text-sm text-soft">of reviewed suggestions were confirmed without changes. The rest were corrected or rejected — and those corrections are what the next model version learns from.</p>
+          <p className="mt-1 text-sm text-soft">of reviewed suggestions were confirmed without changes. The rest were corrected or rejected, and those corrections are what the next model version learns from.</p>
           <div className="mt-6 space-y-3">
             {(['accepted', 'edited', 'rejected', 'pending'] as const).map((s) => {
               const n = records.filter((r) => r.finding.state === s).length

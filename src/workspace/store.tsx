@@ -114,7 +114,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     (perm: Permission, action: string, target: string | undefined, fn: (s: Persisted) => Persisted) => {
       const ok = can(role, perm)
       setState((s) => ({ ...(ok ? fn(s) : s), audit: [audit(ok ? action : `Blocked: ${action}`, target, ok), ...s.audit].slice(0, 200) }))
-      if (!ok) toast(`${role.label} can’t do that — it needs “${perm}” permission.`, 'bad')
+      if (!ok) toast(`${role.label} can’t do that. It needs “${perm}” permission.`, 'bad')
       return ok
     },
     [audit, role, toast],
@@ -139,7 +139,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
               : {
                   ...r,
                   finding: { ...r.finding, type: newType ?? r.finding.type, state: decision, reviewer: me, note, reviewedAt: new Date().toISOString() },
-                  history: [...r.history, { at: new Date().toISOString(), text: `${verb} by ${me}${note ? ` — “${note}”` : ''}` }],
+                  history: [...r.history, { at: new Date().toISOString(), text: `${verb} by ${me}${note ? `: “${note}”` : ''}` }],
                 },
           ),
         }))

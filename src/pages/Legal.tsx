@@ -28,7 +28,7 @@ export default function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
   const rows = isP ? PRIVACY : TERMS
   return (
     <>
-      <PageHeader eyebrow="Legal" title={isP ? 'Privacy notice' : 'Terms of use'} intro={`Draft — last updated ${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}.`} />
+      <PageHeader eyebrow="Legal" title={isP ? 'Privacy notice' : 'Terms of use'} intro={`Draft, last updated ${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}.`} />
       <Section tight>
         <div className="mx-auto max-w-3xl space-y-8">
           {rows.map(([h, p], i) => (

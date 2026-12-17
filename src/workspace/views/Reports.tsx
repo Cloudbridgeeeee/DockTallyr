@@ -21,7 +21,7 @@ export default function Reports() {
   const m0 = W.metrics[0]!
   const worst = [...bd].sort((a, b) => b.flagged / Math.max(1, b.total) - a.flagged / Math.max(1, a.total))[0]
 
-  const summary = `Across ${pool.length} ${W.entity.plural.toLowerCase()}${loc === 'all' ? '' : ` at ${loc}`}, average ${m0.label.toLowerCase()} was ${fmtNumber(average(pool, m0.key), m0.decimals)}${m0.unit}. ${confirmed.length} AI suggestions have been confirmed or corrected by reviewers; the most frequent confirmed ${W.findings.label.toLowerCase()} was “${types[0]?.name ?? '—'}”. ${worst ? `${worst.name} had the highest share of flagged ${W.entity.plural.toLowerCase()} (${worst.flagged} of ${worst.total}).` : ''} ${pending.length} suggestions are still waiting for review and are not included in these figures.`
+  const summary = `Across ${pool.length} ${W.entity.plural.toLowerCase()}${loc === 'all' ? '' : ` at ${loc}`}, average ${m0.label.toLowerCase()} was ${fmtNumber(average(pool, m0.key), m0.decimals)}${m0.unit}. ${confirmed.length} AI suggestions have been confirmed or corrected by reviewers; the most frequent confirmed ${W.findings.label.toLowerCase()} was “${types[0]?.name ?? 'none'}”. ${worst ? `${worst.name} had the highest share of flagged ${W.entity.plural.toLowerCase()} (${worst.flagged} of ${worst.total}).` : ''} ${pending.length} suggestions are still waiting for review and are not included in these figures.`
 
   return (
     <>
@@ -49,7 +49,7 @@ export default function Reports() {
           ) : (
             <div className="mt-3 animate-fade-up">
               <p className="rounded-card border border-accent/25 bg-accent/5 p-5 leading-relaxed text-ink" contentEditable suppressContentEditableWarning>{summary}</p>
-              <p className="mt-1.5 text-xs text-faint">Draft — click the text to edit before sharing.</p>
+              <p className="mt-1.5 text-xs text-faint">Draft. Click the text to edit before sharing.</p>
             </div>
           )}
 
