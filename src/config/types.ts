@@ -33,6 +33,8 @@ export type HeroVisual =
   | 'yield' // satellite field grid with crop vigour and district yield forecasts
   | 'river' // a river gauge rising toward warning levels, with community alerts
 
+export type Look = 'immersive' | 'editorial' | 'bento' | 'graphic' | 'scenic'
+
 export interface Theme {
   mode: 'dark' | 'light'
   /** Page background */
@@ -75,6 +77,8 @@ export interface Theme {
   /** Route-change transition */
   transition: 'curtain' | 'wipe' | 'shutter'
   /** Home page section order. Keys of HomeSection. */
+  /** Art direction: decides the hero, nav, section styling, motion, cursor and route transition */
+  look: Look
   order: HomeSection[]
 }
 

@@ -10,7 +10,7 @@ const W = business.workspace
 const label = (i: number) => L[i % L.length]!
 const H = hash(business.slug)
 /** Per-site KPI values so no two forecast visuals show the same numbers. */
-const KPI = [62 + (H % 33), 3 + ((H >> 5) % 24), 71 + ((H >> 9) % 27)]
+const KPI = [62 + (H % 33), 3 + ((H >>> 5) % 24), 71 + ((H >>> 9) % 27)]
 
 /** A window frame used by every hero visual. */
 export function Frame({ title, children, className, status }: { title: string; children: ReactNode; className?: string; status?: string }) {

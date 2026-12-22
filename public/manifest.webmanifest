@@ -4,8 +4,8 @@
   "description": "AI receiving-check software that compares supplier packing slips, purchase orders and warehouse receiving counts, so warehouse teams can spot shortages, substitutions and unit discrepancies before stock records change.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3f2ef",
-  "theme_color": "#f3f2ef",
+  "background_color": "#faefe2",
+  "theme_color": "#faefe2",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,4 +1,4 @@
-# DockTallyr — proposed AWS architecture
+# DockTallyr: proposed AWS architecture
 
 DockTallyr is planned on AWS as a receiving-check service: it accepts packing slips, PO exports and receiving counts, builds a review queue for mismatches, and only applies quantity rules after a person has confirmed the catalog match.
 
@@ -31,7 +31,7 @@ Interprets abbreviated and inconsistent supplier product names and ranks likely 
 
 **Role:** Apply variance rules
 
-Runs quantity and unit-conversion rules — cases, inners, eaches, weights — against the PO and dock count once a match is confirmed, and raises shortages, overages and substitutions.
+Runs quantity and unit-conversion rules (cases, inners, eaches, weights) against the PO and dock count once a match is confirmed, and raises shortages, overages and substitutions.
 
 ### Amazon S3
 
@@ -47,16 +47,16 @@ Records each exception, the reviewer decision on it, confirmed supplier aliases 
 
 ## Principles
 
-- **Match first, then calculate** — Unit and quantity rules only run on lines a receiver has confirmed.
-- **Evidence stays attached** — Every flagged line links back to the slip scan and the PO line.
-- **Scales with the dock** — Serverless processing handles morning delivery peaks without idle servers.
+- **Match first, then calculate**. Unit and quantity rules only run on lines a receiver has confirmed.
+- **Evidence stays attached**. Every flagged line links back to the slip scan and the PO line.
+- **Scales with the dock**. Serverless processing handles morning delivery peaks without idle servers.
 
 ## Safeguards
 
-- **Receivers decide** — DockTallyr suggests matches and flags variances. A receiver confirms every match and every accepted count.
-- **Visible reasoning** — Each suggested catalog match shows the supplier text, pack size and unit it was based on.
-- **Substitutions never assumed** — A different item or pack size is always flagged for review, never silently mapped.
-- **Separated client data** — Catalogs, aliases and documents are kept per customer, encrypted, with a full audit trail.
+- **Receivers decide**. DockTallyr suggests matches and flags variances. A receiver confirms every match and every accepted count.
+- **Visible reasoning**. Each suggested catalog match shows the supplier text, pack size and unit it was based on.
+- **Substitutions never assumed**. A different item or pack size is always flagged for review, never silently mapped.
+- **Separated client data**. Catalogs, aliases and documents are kept per customer, encrypted, with a full audit trail.
 
 ## MVP scope
 

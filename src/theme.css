@@ -1,23 +1,23 @@
 /* Brand tokens for DockTallyr. Charcoal and safety orange: the colours of the loading dock.
    Generated from the theme in src/config/business.ts. */
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Unbounded", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-canvas: #f3f2ef;
-  --color-surface: #fafaf9;
-  --color-raised: #e3e2e0;
+  --color-canvas: #faefe2;
+  --color-surface: #fdf9f4;
+  --color-raised: #eadfd4;
   --color-ink: #0f1014;
-  --color-soft: #4f4f51;
-  --color-faint: #8c8c8c;
+  --color-soft: #514e4e;
+  --color-faint: #908b85;
   --color-line: #0f1014;
   --color-accent: #22262d;
   --color-accent2: #f2902f;
-  --color-accent3: #f3d1ae;
-  --color-mint: #d8d7d6;
+  --color-accent3: #f7cfa5;
+  --color-mint: #ded5ca;
   --color-deep: #181b20;
-  --color-on-accent: #f3f2ef;
+  --color-on-accent: #faefe2;
   --color-good: #2f7d5b;
   --color-warn: #c98a1e;
   --color-bad: #c2412d;
@@ -29,6 +29,6 @@
 
 :root {
   color-scheme: light;
-  --display-weight: 600;
+  --display-weight: 700;
   --display-tracking: -0.03em;
 }
